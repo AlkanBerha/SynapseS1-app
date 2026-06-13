@@ -1,0 +1,13 @@
+fastapi
+httpx
+uvicorn
+numpy<2.0.0
+scipy
+trimesh
+scikit-image==0.24.0
+python-multipart
+psutil
+nvidia-ml-py
+
+# Runtime: Docker Desktop + NVIDIA driver required for the TRELLIS sidecar.
+# First-run setup: run INSTALL.bat (installs all prerequisites automatically).

@@ -1,0 +1,48 @@
+node_modules/
+venv/
+dist/
+__pycache__/
+*.pyc
+
+logs/
+output/
+screenshots/
+
+# Runtime data — all caches, models, logs, outputs. Nothing in data/ is source.
+data/
+
+# Generated knowledge graph
+graphify-out/
+
+# Temp generation artifacts (numerous tmp* folders at project root)
+tmp*/
+
+# Local import/debug logs
+importlog.txt
+
+# Backups / editor leftovers
+*.bak
+*.old
+*.orig
+
+# Internal AI-tooling config (not part of the public app)
+.claude/
+.agents/
+
+# Playwright
+.playwright-cli/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json

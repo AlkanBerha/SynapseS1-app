@@ -1,0 +1,16 @@
+node_modules
+venv
+dist
+.git
+.idea
+.vscode
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+data/logs
+data/outputs
+data/tmp
+data/pip_cache
+data/npm_cache
+data/docker/huggingface

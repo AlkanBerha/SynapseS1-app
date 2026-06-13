@@ -1,0 +1,19 @@
+fastapi
+uvicorn
+numpy<2.0.0
+scipy
+trimesh
+torch
+torchvision
+transformers
+accelerate
+sentencepiece
+safetensors
+pillow
+huggingface_hub
+
+# Installed inside the Docker image build (docker compose build trellis-sidecar):
+# - TRELLIS (git+https://github.com/microsoft/TRELLIS.git)
+# Optional optimized attention backends:
+# - xformers
+# - flash-attn

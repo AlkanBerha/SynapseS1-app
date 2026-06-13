@@ -1,0 +1,7 @@
+{
+  "name": "SynapseS1 AI - Professional 3D Generation Suite",
+  "description": "A high-performance, offline-first application for AI-driven 3D model generation, mesh editing, and print-ready model preparation.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

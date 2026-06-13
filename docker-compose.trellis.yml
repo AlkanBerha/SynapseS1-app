@@ -1,0 +1,47 @@
+services:
+  trellis-sidecar:
+    build:
+      context: .
+      dockerfile: docker/trellis/Dockerfile
+    container_name: synapses1-trellis-sidecar
+    restart: unless-stopped
+    entrypoint: ["/bin/bash", "/workspace/docker/trellis/entrypoint.sh"]
+    working_dir: /workspace
+    gpus: all
+    environment:
+      SYNAPSES1_TRELLIS_MODEL: ${SYNAPSES1_TRELLIS_MODEL:-microsoft/TRELLIS-text-base}
+      SYNAPSES1_TRELLIS_HOST: 0.0.0.0
+      SYNAPSES1_TRELLIS_PORT: 8567
+      SYNAPSES1_TRELLIS_RUNTIME: trellis_docker
+      SYNAPSES1_TRELLIS_TRANSPORT: docker
+      SYNAPSES1_TRELLIS_CONTAINER_WORKSPACE: /workspace
+      SYNAPSES1_TRELLIS_INSTALL_RUNTIME_DEPS: "1"
+      # flash-attn kaynaktan derlenir ve ilk acilista 30-60 dk surebilir;
+      # xformers zaten kurulu ve yeterli. Denemek icin "1" yapin.
+      SYNAPSES1_TRELLIS_TRY_FLASH_ATTN: ${SYNAPSES1_TRELLIS_TRY_FLASH_ATTN:-0}
+      HF_HOME: /cache/huggingface
+      TRANSFORMERS_CACHE: /cache/huggingface
+      HUGGINGFACE_HUB_CACHE: /cache/huggingface/hub
+      # Cok baglantili hizli model indirme: hf_transfer ile paralel duz HTTP.
+      # Xet protokolu bazi aglarda (TR ISS'leri dahil) tamamen stall ediyor;
+      # duz HTTP koprusu (cas-bridge) ayni aglarda sorunsuz. Test sonuclari:
+      # Xet acik = 1 saatte 0 bayt, Xet kapali + hf_transfer = ~4 MB/s.
+      HF_HUB_DISABLE_XET: "1"
+      HF_HUB_ENABLE_HF_TRANSFER: "1"
+      PYTORCH_CUDA_ALLOC_CONF: expandable_segments:True
+      SPCONV_ALGO: native
+    ports:
+      - "8567:8567"
+    volumes:
+      - ./:/workspace
+      - ./data/docker/huggingface:/cache/huggingface
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "python3 -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8567/health', timeout=3).status == 200 else 1)\"",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 20
+      start_period: 45s

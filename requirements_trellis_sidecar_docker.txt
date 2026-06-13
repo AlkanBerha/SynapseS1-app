@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+numpy<2.0.0
+scipy
+trimesh
+transformers
+accelerate
+sentencepiece
+safetensors
+pillow
+huggingface_hub
+hf_transfer
+
+# Installed separately in the container image:
+# - torch / torchvision (provided by the CUDA PyTorch base image)
+# - TRELLIS (git+https://github.com/microsoft/TRELLIS.git)
